@@ -1,0 +1,39 @@
+{
+  "name": "clipops-ai-complete",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "worker": "tsx worker.ts",
+    "dev:all": "concurrently -k \"npm run dev\" \"npm run worker\"",
+    "build": "prisma generate && next build",
+    "start": "next start -p 3000",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:prepare": "prisma db execute --file prisma/search-indexes.sql --schema prisma/schema.prisma",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.726.1",
+    "@prisma/client": "^6.7.0",
+    "bullmq": "^5.32.0",
+    "date-fns": "^4.1.0",
+    "dotenv": "^16.4.7",
+    "ioredis": "^5.4.2",
+    "lucide-react": "^0.511.0",
+    "next": "14.2.5",
+    "openai": "^4.104.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "concurrently": "^9.1.2",
+    "prisma": "^6.7.0",
+    "tsx": "^4.19.4",
+    "typescript": "5.5.4"
+  }
+}

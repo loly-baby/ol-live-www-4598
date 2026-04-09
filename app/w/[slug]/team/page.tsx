@@ -1,0 +1,2 @@
+import { notFound } from 'next/navigation'; import { requireUser } from '@/lib/auth'; import { listWorkspaceTeam } from '@/lib/team'; import TeamPanel from '@/components/TeamPanel';
+export default async function TeamPage({ params }: { params: { slug: string } }){ const user=await requireUser(); const team=await listWorkspaceTeam(params.slug,user.id).catch(()=>null); if(!team) notFound(); return <TeamPanel slug={params.slug} team={team as any} currentUserId={user.id} />; }

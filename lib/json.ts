@@ -1,0 +1,1 @@
+export function safeJsonParse<T>(value: string | null | undefined, fallback: T): T { try { return value ? JSON.parse(value) as T : fallback; } catch { return fallback; } }

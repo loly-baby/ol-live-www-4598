@@ -1,0 +1,2 @@
+import { getCurrentUser } from '@/lib/auth'; import { redirect } from 'next/navigation'; import AuthForm from '@/components/AuthForm';
+export default async function LoginPage(){ const user=await getCurrentUser(); if(user) redirect('/app'); return <main className="container" style={{paddingTop:40,paddingBottom:56}}><div className="card" style={{maxWidth:520,margin:'0 auto'}}><div className="stack"><div className="kicker">登录</div><h1 className="section-title">进入片务台</h1><p className="muted">用邮箱和密码登录，进入你的工作区。</p><AuthForm mode="login" /></div></div></main>; }

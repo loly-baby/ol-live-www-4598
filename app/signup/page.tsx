@@ -1,0 +1,2 @@
+import { getCurrentUser } from '@/lib/auth'; import { redirect } from 'next/navigation'; import AuthForm from '@/components/AuthForm';
+export default async function SignupPage(){ const user=await getCurrentUser(); if(user) redirect('/app'); return <main className="container" style={{paddingTop:40,paddingBottom:56}}><div className="card" style={{maxWidth:520,margin:'0 auto'}}><div className="stack"><div className="kicker">注册</div><h1 className="section-title">创建账号并开始使用</h1><p className="muted">注册成功后会自动创建你的第一个工作区。</p><AuthForm mode="signup" /></div></div></main>; }
